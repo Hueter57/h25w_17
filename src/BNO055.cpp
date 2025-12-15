@@ -1,6 +1,13 @@
 #include <BNO055.hpp>
 
+BNO055::BNO055(int pin1) {
+  statePin = pin1;
+} 
+
 auto BNO055::setup(void) -> void {
+  pinMode(statePin, OUTPUT);
+  digitalWrite(statePin, LOW);
+
   Serial.println("Orientation Sensor Raw Data Test");
   Serial.println("");
 
@@ -9,7 +16,12 @@ auto BNO055::setup(void) -> void {
   if (!bno.begin())  // センサの初期化
   {
     Serial.print("Ooops, no BNO055 detected ... Check your wiring or I2C ADDR!");
-    while (1)
+    while (1){
+      digitalWrite(statePin, HIGH);
+      delay(100);
+      digitalWrite(statePin, LOW);
+      delay(100);
+    }
       ;
   }
 
@@ -27,6 +39,7 @@ auto BNO055::setup(void) -> void {
   Serial.println("Calibration status values: 0=uncalibrated, 3=fully calibrated");
   bno055ticker.attach_ms(interval,
                          BNO055::static_get_bno055_data_wrapper);  //タイマー割り込みの設定
+  digitalWrite(statePin, HIGH);
 }
 
 BNO055 *BNO055::instance = nullptr;

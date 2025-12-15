@@ -2,7 +2,7 @@
 
 #include <BNO055.hpp>
 
-BNO055 bno055sensor;
+BNO055 bno055sensor{2};
 
 void setup(void) {
   Serial.begin(9600);
