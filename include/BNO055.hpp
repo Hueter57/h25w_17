@@ -5,6 +5,8 @@
 #include <Ticker.h>
 #include <Wire.h>
 #include <utility/imumaths.h>
+#include <ArduinoEigen.h>
+
 
 class BNO055 {
 private:
@@ -13,10 +15,14 @@ private:
   double acc_x_sum = 0;
   double acc_y_sum = 0;
   double acc_z_sum = 0;
+  
+  double grv_x_sum = 0;
+  double grv_y_sum = 0;
+  double grv_z_sum = 0;
 
-  double eulreX = 0;
-  double eulreY = 0;
-  double eulreZ = 0;
+  double eulre_x_sum = 0;
+  double eulre_y_sum = 0;
+  double eulre_z_sum = 0;
 
   int             count = 0;
   Adafruit_BNO055 bno   = Adafruit_BNO055(55, 0x28);
